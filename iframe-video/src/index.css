@@ -140,7 +140,7 @@ body {
 
 .embed-play-gate__play,
 .embed-play-gate__choice--primary {
-  background: linear-gradient(145deg, #a78bfa, #7c3aed);
+  background: linear-gradient(145deg, var(--gate-from, #a78bfa), var(--gate-to, #7c3aed));
   box-shadow:
     0 12px 32px rgb(0 0 0 / 0.45),
     inset 0 1px 0 rgb(255 255 255 / 0.35);
@@ -161,7 +161,7 @@ body {
   content: "";
   position: absolute;
   inset: -0.45rem;
-  border: 2px solid rgb(167 139 250 / 0.6);
+  border: 2px solid color-mix(in srgb, var(--gate-from, #a78bfa) 60%, transparent);
   border-radius: inherit;
   animation: gate-pulse 2.2s ease-out infinite;
 }

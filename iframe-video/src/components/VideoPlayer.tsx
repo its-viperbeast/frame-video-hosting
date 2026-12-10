@@ -1,5 +1,5 @@
 import { useEffect, useId, useInsertionEffect, useRef, useState } from "react";
-import { NO_REFERRER_HOSTS } from "../config";
+import { HOST_THEMES, NO_REFERRER_HOSTS } from "../config";
 import { isHlsPlaylist } from "../lib/decodeVideoUrl";
 import {
   clearResumePosition,
@@ -33,6 +33,10 @@ export function VideoPlayer({
 }) {
   const videoUrl = new URL(url);
   const noReferrer = NO_REFERRER_HOSTS.includes(videoUrl.hostname);
+  const theme = HOST_THEMES[videoUrl.hostname];
+  const themeStyle = theme
+    ? ({ "--gate-from": theme[0], "--gate-to": theme[1] } as React.CSSProperties)
+    : undefined;
   const fileType = isHlsPlaylist(videoUrl) ? "hls" : "mp4";
   const targetId = `embed-jw-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const rootRef = useRef<HTMLDivElement>(null);
@@ -120,7 +124,7 @@ export function VideoPlayer({
 
 
   return (
-    <div ref={rootRef} className="embed-player-root">
+    <div ref={rootRef} className="embed-player-root" style={themeStyle}>
       <div ref={targetRef} id={targetId} className="embed-player" aria-label={title} />
       {gateVisible &&
         (resumePosition === null ? (
