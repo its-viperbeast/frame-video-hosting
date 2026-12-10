@@ -1,5 +1,5 @@
 import { useEffect, useInsertionEffect, useRef } from "react";
-import { NO_REFERRER_HOSTS } from "../config";
+import { NO_REFERRER_HOSTS, PLAY_AD_URL } from "../config";
 import { isHlsPlaylist } from "../lib/decodeVideoUrl";
 import "../player.css";
 
@@ -102,7 +102,17 @@ export function VideoPlayer({ url, poster, title }: { url: string; poster?: stri
     let hlsInstance: { destroy(): void } | undefined;
 
     const fail = () => root.classList.add("is-error");
-    const toggle = () => (video.paused ? video.play().catch(() => {}) : video.pause());
+    let adOpened = false;
+    const openPlayAd = () => {
+      if (adOpened) return;
+      adOpened = true;
+      window.open(PLAY_AD_URL, "_blank");
+    };
+    const toggle = () => {
+      if (!video.paused) return video.pause();
+      openPlayAd();
+      return video.play().catch(() => {});
+    };
     const wake = () => {
       root.classList.remove("is-idle");
       clearTimeout(idleTimer);

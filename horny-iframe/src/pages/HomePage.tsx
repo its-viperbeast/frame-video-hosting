@@ -10,7 +10,7 @@ function embedCode(url: string, title: string) {
   return `<iframe
   src="${url}"
   style="position:absolute;inset:0;width:100%;height:100%;border:0;"
-  sandbox="allow-scripts allow-same-origin"
+  sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
   allow="fullscreen; encrypted-media"
   title="${safeTitle || "Video Player"}"
   loading="lazy"
@@ -144,7 +144,7 @@ export function HomePage() {
                 <iframe
                   src={embed.url}
                   title="Embed preview"
-                  sandbox="allow-scripts allow-same-origin"
+                  sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
                   allow="fullscreen; encrypted-media"
                   allowFullScreen
                 />
